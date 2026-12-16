@@ -1105,6 +1105,12 @@
     const face = document.getElementById("tarot-face-card");
     face.className = "w-52 sm:w-56 rounded-2xl overflow-hidden shadow-lg shadow-sage-deep/15 animate-reveal";
     face.innerHTML = '<img id="face-img" class="w-full h-auto block" alt="抽到的塔羅牌" />';
+    const imgEl = document.getElementById("face-img");
+    imgEl.draggable = false;
+    imgEl.style.webkitTouchCallout = "none";
+    imgEl.style.userSelect = "none";
+    imgEl.style.pointerEvents = "none";
+    face.addEventListener("contextmenu", e => e.preventDefault());
     const nameEl = document.createElement("div");
     nameEl.className = "font-serif text-xl font-semibold text-sage-deep tracking-wider mt-3 text-center";
     face.after(nameEl);
