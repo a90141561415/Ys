@@ -1099,5 +1099,36 @@
       renderDeckCarousel();
     };
   </script>
+  <script>
+  // 顯示 78 張牌圖（圖片放在 cards/ 資料夾，檔名 00.webp～77.webp）
+  (function () {
+    const face = document.getElementById("tarot-face-card");
+    face.className = "w-52 sm:w-56 rounded-2xl overflow-hidden shadow-lg shadow-sage-deep/15 animate-reveal";
+    face.innerHTML = '<img id="face-img" class="w-full h-auto block" alt="抽到的塔羅牌" />';
+    const nameEl = document.createElement("div");
+    nameEl.className = "font-serif text-xl font-semibold text-sage-deep tracking-wider mt-3 text-center";
+    face.after(nameEl);
+    const tagEl = document.createElement("div");
+    tagEl.className = "text-xs text-sage-mid tracking-wider mt-1 text-center";
+    nameEl.after(tagEl);
+
+    const originalOpenGuide = openGuide;
+    openGuide = function (card) {
+      // 先讓原程式填好解讀與精油（牌面文字元素已被換掉，暫時補回避免出錯）
+      if (!document.getElementById("face-en")) {
+        const tmp = document.createElement("div");
+        tmp.style.display = "none";
+        tmp.innerHTML = '<span id="face-en"></span><span id="face-zh"></span><span id="face-symbol"></span><span id="face-element-tag"></span>';
+        document.body.appendChild(tmp);
+      }
+      originalOpenGuide(card);
+      const img = document.getElementById("face-img");
+      img.src = "cards/" + String(card.id).padStart(2, "0") + ".webp";
+      img.alt = card.name;
+      nameEl.textContent = card.name;
+      tagEl.textContent = card.elementTag;
+    };
+  })();
+</script>
 </body>
 </html>
